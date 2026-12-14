@@ -17,7 +17,7 @@ also worth a read.
 | --- | --- | --- |
 | Query a small area, once | Overpass or Postpass | If it runs on a schedule, or covers a city or larger, download an extract instead |
 | Get data for a city, region or country | A Geofabrik extract | SliceOSM, if you need a custom boundary or very fresh data |
-| Get GIS files filtered by tag (GeoPackage, shapefile...) | HOT Raw Data API | If you already have a `.pbf` file, use osmium or QuackOSM on your own machine |
+| Get GIS files filtered by tag (GeoPackage, shapefile...) | HOT Raw Data API | HOT country exports: download a whole country layer from HDX, or query just the area or features you need from its GeoParquet. If you already have a `.pbf` file, use osmium or QuackOSM on your own machine |
 | Analyse a theme (buildings, roads...) with SQL | Layercake GeoParquet + DuckDB | Open Planet Data or the planet file, if you need every tag or feature. HOT country exports, if you need one country with admin area codes on each row |
 | Keep my copy of the data up to date | Replication diffs | Don't re-run the same query over and over |
 | Look at history or trends over time | ohsome API | The full-history planet or ohsome-planet, if you need the raw history |

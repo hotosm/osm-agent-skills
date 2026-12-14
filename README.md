@@ -51,13 +51,14 @@ flowchart TD
     H -- Yes --> GF[Geofabrik extract]
     H -- "No: I need my own boundary<br/>or very fresh data" --> SL[SliceOSM]
     G -- "GIS files with only some tags<br/>(GeoPackage, shapefile...)" --> RD[HOT Raw Data API]
+    G -- "One theme for one country,<br/>with admin areas" --> HE[HOT country exports<br/>GeoParquet + DuckDB]
     G -- "Tables I can query with SQL" --> LC[Layercake GeoParquet<br/>+ DuckDB]
     E --> GF
 
     classDef avoid fill:#fde2e1,stroke:#c0392b
     classDef good fill:#e3f4e1,stroke:#2e7d32
     class OV avoid
-    class TI,OH,GF,SL,RD,LC,E good
+    class TI,OH,GF,SL,RD,HE,LC,E good
 ```
 
 Overpass is fine for small, one-off queries, not for anything big or
