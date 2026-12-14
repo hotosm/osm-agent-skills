@@ -1,6 +1,6 @@
 ---
 name: osm-data-sources
-description: Use before fetching, downloading or querying any OpenStreetMap (OSM) data, or writing code that does. Picks the right service for the job (Overpass, Geofabrik extracts, SliceOSM, HOT Raw Data API, Layercake GeoParquet, taginfo, ohsome, replication diffs) so you don't overload volunteer-run servers. Also use for OSM basemaps, geocoding (Nominatim), routing (OSRM), editing via the OSM API, and code using OSMnx, R osmdata or overpy, which call Overpass behind the scenes. The other OSM skills build on this one.
+description: Use before fetching, downloading or querying any OpenStreetMap (OSM) data, or writing code that does. Picks the right service for the job (Overpass, Geofabrik extracts, SliceOSM, HOT Raw Data API, HOT country exports, Layercake GeoParquet, taginfo, ohsome, replication diffs) so you don't overload volunteer-run servers. Also use for OSM basemaps, geocoding (Nominatim), routing (OSRM), editing via the OSM API, and code using OSMnx, R osmdata or overpy, which call Overpass behind the scenes. The other OSM skills build on this one.
 metadata:
   status: provisional
 ---
@@ -60,8 +60,11 @@ Go down the list and stop at the first match.
    - `.pbf` for a standard region (country, state) → Geofabrik extract
    - `.pbf` for a custom shape, or minutes-fresh data → SliceOSM
    - GIS files with only some tags (GeoPackage, shapefile, GeoJSON) → HOT
-     Raw Data API / Export Tool, or HDX layers if a ready-made country
-     layer fits
+     Raw Data API / Export Tool, or HOT country exports if a ready-made
+     country layer fits
+   - One theme (buildings, roads, health facilities...) for one country, to
+     query with SQL, with admin area codes → HOT country exports GeoParquet
+     with DuckDB
    - Tables to query with SQL, by theme (buildings, roads, POIs) →
      Layercake GeoParquet with DuckDB
    - Every tag for the whole planet → the planet file from a mirror, or
@@ -120,6 +123,16 @@ A few rules for the services you'll reach for most.
 | OSMnx `graph_from_place`, `features_from_*` | `graph_from_xml`, or pyrosm with a `.pbf` |
 | R `osmdata` | `osmextract` |
 | overpy, OSMPythonTools | pyosmium, QuackOSM, or DuckDB `ST_ReadOSM` |
+
+**HOT country exports GeoParquet**
+
+- Query the file over HTTP, and download it only when you need all of it.
+- Filter on the `bbox` column first, then test the exact shape with
+  `ST_Intersects`. Select only the columns you need.
+- Take the file URL from the `geoparquet` asset of the layer's item in the
+  [STAC catalog](https://production-raw-data-api.s3.amazonaws.com/ISO3/catalog.json),
+  or build it from the pattern in the
+  [DuckDB guide](https://hotosm.github.io/hot-data-exports/use/duckdb/).
 
 **Everywhere**
 
