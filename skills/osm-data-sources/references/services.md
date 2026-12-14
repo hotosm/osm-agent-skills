@@ -18,7 +18,7 @@ also worth a read.
 | Query a small area, once | Overpass or Postpass | If it runs on a schedule, or covers a city or larger, download an extract instead |
 | Get data for a city, region or country | A Geofabrik extract | SliceOSM, if you need a custom boundary or very fresh data |
 | Get GIS files filtered by tag (GeoPackage, shapefile...) | HOT Raw Data API | If you already have a `.pbf` file, use osmium or QuackOSM on your own machine |
-| Analyse a theme (buildings, roads...) with SQL | Layercake GeoParquet + DuckDB | Open Planet Data or the planet file, if you need every tag or feature |
+| Analyse a theme (buildings, roads...) with SQL | Layercake GeoParquet + DuckDB | Open Planet Data or the planet file, if you need every tag or feature. HOT country exports, if you need one country with admin area codes on each row |
 | Keep my copy of the data up to date | Replication diffs | Don't re-run the same query over and over |
 | Look at history or trends over time | ohsome API | The full-history planet or ohsome-planet, if you need the raw history |
 | Count how often a tag or key is used | taginfo | |
@@ -65,7 +65,7 @@ An extract is a copy of OSM data for one area, usually as a `.pbf` file.
 | [BBBike Extracts](https://extract.bbbike.org) | Draw your own area and get it in many formats. Also has about 200 ready-made city extracts |
 | [SliceOSM](https://slice.openstreetmap.us) | Cut a `.pbf` for any box or shape, from data that's updated every minute. Best for city to country size; for anything bigger or automated, use Geofabrik or the planet. Run by OSM US (formerly Protomaps Extracts) |
 | [HOT Export Tool](https://export.hotosm.org) / [Raw Data API](https://hotosm.github.io/raw-data-api/) | Pick an area and the tags you want, and get GIS files (GeoPackage, shapefile, GeoJSON, KML and more). Built for humanitarian work |
-| [HDX OSM layers](https://data.humdata.org/organization/hot) | Ready-made OSM layers per country (roads, buildings, health sites...), published by HOT on HDX |
+| [HOT country exports](https://hotosm.github.io/hot-data-exports/) | Twelve ready-made layers per country (buildings, roads, health facilities...) in GeoPackage, shapefile, GeoParquet and PMTiles, most also in GeoJSON and KML. Rebuilt monthly to yearly, depending on the country; the [update status page](https://hotosm.github.io/hot2hdx-status/) shows each dataset's last update. Published on [HDX](https://data.humdata.org/organization/hot) as `hotosm_<iso3>_<layer>` and in a [STAC catalog](https://production-raw-data-api.s3.amazonaws.com/ISO3/catalog.json) |
 | [osmdata.openstreetmap.de](https://osmdata.openstreetmap.de) | Ready-made coastlines and land/water polygons. Run by FOSSGIS |
 | [OSM-Boundaries](https://osm-boundaries.com) | Admin boundaries by country and level, in common GIS formats |
 | [OpenStreetMap on AWS](https://registry.opendata.aws/osm/) | Planet, history and changesets on S3, for querying with Athena. Check the file dates, as it isn't always current |
@@ -78,6 +78,7 @@ These are already in a format you can query directly, without loading a
 | Service | What it's for |
 | --- | --- |
 | [Layercake](https://layercake.openstreetmap.us) | Worldwide GeoParquet files by theme (buildings, roads, points of interest, addresses...), updated weekly. Run by OSM US. Experimental |
+| [HOT country exports](https://hotosm.github.io/hot-data-exports/use/duckdb/) | One GeoParquet file per country and theme, at `https://production-raw-data-api.s3.amazonaws.com/ISO3/<ISO3>/_layers/osm/<layer>.parquet`. Each row has the admin area codes (P-codes) and names it falls in, from fieldmaps.io. Rebuilt monthly to yearly, depending on the country. DuckDB and GDAL read it over HTTP, so a query can take one area without downloading the country |
 | [Open Planet Data](https://openplanetdata.com/datasets/openstreetmap/planet/) | Daily copies of the whole planet as PBF, GOL and GeoParquet |
 | [Cadence Maps](https://cadencemaps.infs.ch) | GeoParquet in a layout similar to Overture. Only Germany, Austria and Switzerland for now |
 | [QLever OSM](https://qlever.cs.uni-freiburg.de/osm-planet) | Query the whole planet, including geometries, with SPARQL. Built from planet files, so check how old the data is |
@@ -188,7 +189,7 @@ reasonably give you.
 | I need to... | Tools |
 | --- | --- |
 | Read, filter or convert `.pbf` files | [osmium-tool](https://osmcode.org/osmium-tool/), [pyosmium](https://osmcode.org/pyosmium/), [QuackOSM](https://github.com/kraina-ai/quackosm) (to GeoParquet), [ohsome-planet](https://github.com/GIScience/ohsome-planet) (history to GeoParquet), [GeoDesk](https://www.geodesk.com) (GOL files) |
-| Make tag-filtered GIS files for a country or area | [oex](https://github.com/osgeonepal/oex) (GeoPackage, shapefile and more; used for HOT's HDX exports) |
+| Make tag-filtered GIS files for a country or area | [oex](https://github.com/osgeonepal/oex) (GeoPackage, shapefile and more; used for the HOT country exports) |
 | Keep a copy up to date | pyosmium, [osm2pgsql-replication](https://osm2pgsql.org/doc/manual.html#updating-an-existing-database), [OSM Express](https://github.com/protomaps/OSMExpress) |
 | Make and serve map tiles | [Planetiler](https://github.com/onthegomap/planetiler), [Tilemaker](https://tilemaker.org), [osm2pgsql](https://osm2pgsql.org); serve them with [Martin](https://martin.maplibre.org) |
 | Geocode | [Nominatim](https://nominatim.org), [Photon](https://github.com/komoot/photon), [Pelias](https://pelias.io) |
