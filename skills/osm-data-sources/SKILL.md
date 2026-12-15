@@ -100,6 +100,8 @@ A few rules for the services you'll reach for most.
   retrying in a loop. On a 429 or 504, back off. Don't switch servers to
   get around limits.
 - If the query is slow or times out, the area is too big. Use an extract.
+- An app or website that needs Overpass should use a keyed or commercial
+  instance (see `references/services.md`), not the public servers.
 
 **Extracts (Geofabrik, SliceOSM)**
 
