@@ -16,6 +16,7 @@ also worth a read.
 | I want to... | Start with | But consider |
 | --- | --- | --- |
 | Query a small area, once | Overpass or Postpass | If it runs on a schedule, or covers a city or larger, download an extract instead |
+| Run Overpass queries from an app or website | A keyed or commercial Overpass instance | The main public server's usage policy sends apps to these. An extract kept current with diffs, if you can hold a copy |
 | Get data for a city, region or country | A Geofabrik extract | SliceOSM, if you need a custom boundary or very fresh data |
 | Get GIS files filtered by tag (GeoPackage, shapefile...) | HOT Raw Data API | HOT country exports: download a whole country layer from HDX, or query just the area or features you need from its GeoParquet. If you already have a `.pbf` file, use osmium or QuackOSM on your own machine |
 | Analyse a theme (buildings, roads...) with SQL | Layercake GeoParquet + DuckDB | Open Planet Data or the planet file, if you need every tag or feature. HOT country exports, if you need one country with admin area codes on each row |
@@ -47,6 +48,7 @@ have examples.
 | Service | What it's for |
 | --- | --- |
 | [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) | Read-only queries over current OSM data, updated every minute. Public servers have strict fair-use limits; check `/api/status` to see if you have a free slot |
+| [Other Overpass instances](https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances) | The same API, run by others, some needing a key or payment (Geofabrik, FairwayMapper, NextGIS, Mapsource and others). The main public server's [usage policy](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/) points apps and websites here. Check each one's limits and terms |
 | [Overpass Turbo](https://overpass-turbo.eu) | A web page for writing and testing Overpass (and Postpass) queries |
 | [Postpass](https://wiki.openstreetmap.org/wiki/Postpass) | A public PostGIS database you can query with SQL, returning GeoJSON. Run by Geofabrik. It's new, so there are no guarantees |
 | [OSM API v0.6](https://wiki.openstreetmap.org/wiki/API_v0.6) | The API for editing OSM. Needs OAuth 2.0; test on the [dev server](https://master.apis.dev.openstreetmap.org) first. Not for downloading data in bulk ([usage policy](https://operations.osmfoundation.org/policies/api/)) |
@@ -109,6 +111,7 @@ Protomaps.
 | [vector.openstreetmap.org](https://operations.osmfoundation.org/policies/vector/) | OSMF's Shortbread vector tiles, available since July 2025 and updated every minute. Capacity is limited, there's no uptime guarantee, and bulk downloading isn't allowed |
 | Other layers on osm.org | CyclOSM, Humanitarian (run by OSM France), Transport, Tracestrack and others. Each has its own operator and usage policy. Not for app basemaps |
 | [HOT Humanitarian style](https://map-style.hotosm.org) | A vector version of the HOT humanitarian map. It's a MapLibre style on top of OSMF's Shortbread tiles, so their policy applies (or point it at your own Shortbread tiles) |
+| [OSM US Tileservice](https://tiles.openstreetmap.us) | Vector and raster tiles from OpenStreetMap US. Non-commercial use only unless OSM US gives written permission, and [experimental](https://tiles.openstreetmap.us/usage-policy/), so it can change or stop without notice |
 | [OpenFreeMap](https://openfreemap.org) | Free vector tiles in the OpenMapTiles format. You can also host it yourself |
 | [Protomaps](https://protomaps.com) | The whole planet as one PMTiles file, which you can host on any static file storage |
 | [VersaTiles](https://versatiles.org) | Shortbread vector tiles and styles. You can also host it yourself |
@@ -143,6 +146,7 @@ Protomaps.
 | --- | --- |
 | [OSMCha](https://osmcha.org) | Review changesets, with flags and filters to spot problems. Run by OSM US. Covers 2023 onward |
 | [Real Changesets](https://registry.opendata.aws/real-changesets/) | Full before-and-after data for each changeset, as JSON on S3. The data behind OSMCha |
+| [adiffs.osmcha.org](https://adiffs.osmcha.org) | An augmented diff for each changeset at `https://adiffs.osmcha.org/changesets/<id>.adiff`: old and new versions of every changed element, including ways and relations changed because their nodes or members moved. Built from replication files, not Overpass |
 | [Achavi](https://wiki.openstreetmap.org/wiki/Achavi) | Shows what a changeset changed on a map. Uses Overpass, so it adds load there |
 | [OSM Lab changeset-map](https://wiki.openstreetmap.org/wiki/OSM_Lab_Changeset-map) | A lightweight changeset viewer |
 | [osm-revert](https://revert.monicz.dev) | Undo changesets (replaces Revert UI) |
