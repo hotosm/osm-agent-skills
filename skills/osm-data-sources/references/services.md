@@ -1,8 +1,8 @@
 # OSM data services
 
 There are a lot of free, public services built on OpenStreetMap data. This
-page lists the main ones and what each is good for, with a short list of
-self-hosting tools at the end.
+page lists the main ones, their primary purpose, and a short list of
+self-hosted options at the end too.
 
 It's accurate as of December 2026. For a visual version of the first table,
 see the
@@ -169,7 +169,7 @@ Protomaps.
 
 ## Tools
 
-### Libraries that quietly use Overpass
+### Libraries use Overpass underneath
 
 These libraries send queries to the public Overpass servers by default, and
 users often don't realise. For big or repeated jobs, download an extract and
